@@ -47,7 +47,7 @@ if [[ "$APP_IDENTITY" != Developer\ ID\ Application:* ]]; then
   echo "APP_IDENTITY must name a Developer ID Application identity" >&2
   exit 1
 fi
-if ! /usr/bin/security find-identity -v -p codesigning | grep -Fq "\"$APP_IDENTITY\""; then
+if ! grep -Fq "\"$APP_IDENTITY\"" < <(/usr/bin/security find-identity -v -p codesigning); then
   echo "Developer ID identity is not available in the current keychain search list" >&2
   exit 1
 fi
@@ -93,7 +93,7 @@ trap 'rm -r "$NOTARIZATION_TEMP_DIR"' EXIT
 ARCHES="$ARCHES_VALUE" APP_IDENTITY="$APP_IDENTITY" Scripts/package_app.sh release
 
 /usr/bin/codesign --verify --deep --strict --verbose=2 "$APP"
-if find "$APP" -name '._*' -print -quit | grep -q .; then
+if [[ -n "$(find "$APP" -name '._*' -print -quit)" ]]; then
   echo "AppleDouble files are not allowed in the release bundle" >&2
   exit 1
 fi
