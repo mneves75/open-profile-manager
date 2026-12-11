@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [0.2.1] - Unreleased
 
+### Security
+
+- Override `ws` to `8.23.0` (the version Remotion `4.0.549` ships) and `cross-spawn` to `7.1.2` in the development-only video toolchain to clear the high and critical npm advisories that failed `Scripts/check_web_video.sh`. A 60-frame `Launch` render passes with the new `ws`.
+
 ## [0.2.0] - 2026-11-24
 
 ### Added
